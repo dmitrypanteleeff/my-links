@@ -1,0 +1,313 @@
+:root {
+  color-scheme: light;
+  --paper: #f1ede4;
+  --panel: #fbf8f1;
+  --ink: #221d1b;
+  --muted: #62564e;
+  --line: #d9cfc0;
+  --accent: #ff916a;
+  --accent-strong: #f27d55;
+  --cover: #221a1c;
+  --cover-text: #fff0dd;
+  font-family: "Segoe UI", Arial, sans-serif;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+body {
+  display: grid;
+  min-block-size: 100vh;
+  min-block-size: 100svh;
+  margin: 0;
+  padding: clamp(1rem, 4vw, 4rem);
+  place-items: center;
+  background: radial-gradient(ellipse at 10% 0%, #fff9ed, transparent 65%), var(--paper);
+  color: var(--ink);
+}
+
+.profile {
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
+  width: min(100%, 68rem);
+  border: 1px solid var(--line);
+  border-radius: 1.8rem;
+  background: var(--panel);
+  box-shadow: 0 2rem 5rem -3rem #63442b75;
+}
+
+.cover {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: clamp(1.5rem, 4vw, 3rem);
+  padding: clamp(2rem, 4vw, 3.5rem);
+  border-radius: 1.72rem 0 0 1.72rem;
+  background: var(--cover);
+  color: var(--cover-text);
+}
+
+.cover-heading {
+  display: grid;
+  gap: 0.8rem;
+}
+
+.role {
+  margin: 0;
+  color: var(--accent);
+  font-size: 0.875rem;
+  font-weight: 650;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(2.6rem, 5.35vw, 5.15rem);
+  font-weight: 750;
+  letter-spacing: -0.075em;
+  line-height: 0.99;
+}
+
+h1 span {
+  display: block;
+}
+
+.viewfinder {
+  position: relative;
+  min-height: 12rem;
+  aspect-ratio: 1.42;
+  overflow: hidden;
+  isolation: isolate;
+  border: 1px solid #e2a17d55;
+  border-radius: 0.9rem;
+  background:
+    linear-gradient(#20192235 50%, transparent 50%) 0 0 / 100% 4px,
+    radial-gradient(ellipse at 50% 95%, #ae492c 0%, #5b252e 45%, #2d1d28 76%);
+}
+
+.avatar {
+  position: absolute;
+  inset: 50% auto auto 50%;
+  width: 60%;
+  height: auto;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  box-shadow: 0 0 0 1px #ffb481b0, 0 0 0 0.45rem #ffb48126, 0 0 2.8rem #ed664e70;
+}
+
+.frame {
+  position: absolute;
+  inset: 0.85rem;
+  --corner: linear-gradient(#ffe1bea6, #ffe1bea6);
+  background:
+    var(--corner) left top / 1.15rem 1px,
+    var(--corner) left top / 1px 1.15rem,
+    var(--corner) right top / 1.15rem 1px,
+    var(--corner) right top / 1px 1.15rem,
+    var(--corner) right bottom / 1.15rem 1px,
+    var(--corner) right bottom / 1px 1.15rem,
+    var(--corner) left bottom / 1.15rem 1px,
+    var(--corner) left bottom / 1px 1.15rem;
+  background-repeat: no-repeat;
+}
+
+.details {
+  display: grid;
+  align-content: center;
+  gap: 2rem;
+  min-width: 0;
+  padding: clamp(1.75rem, 4vw, 3.5rem);
+}
+
+h2 {
+  margin: 0 0 0.85rem;
+  color: var(--muted);
+  font-size: 0.875rem;
+  font-weight: 700;
+  letter-spacing: 0.095em;
+  text-transform: uppercase;
+}
+
+.about p {
+  margin: 0;
+  font-size: 1.0625rem;
+  line-height: 1.55;
+}
+
+.about p + p {
+  margin-top: 0.65rem;
+}
+
+.socials ul {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.social-link {
+  display: grid;
+  grid-template-columns: 2.5rem minmax(0, 1fr);
+  grid-template-areas: "icon title" "icon handle";
+  align-items: center;
+  column-gap: 0.65rem;
+  row-gap: 0.15rem;
+  min-height: 3.75rem;
+  padding: 0.55rem 0.75rem;
+  border: 1px solid var(--line);
+  border-radius: 0.75rem;
+  background: #fffdf8;
+  color: var(--ink);
+  text-decoration: none;
+  transition: background-color 150ms ease, border-color 150ms ease;
+}
+
+.social-link--primary {
+  border-color: var(--accent);
+  background: var(--accent);
+}
+
+@media (hover: hover) {
+  .social-link:hover {
+    border-color: #9e7160;
+    background: #f6ede2;
+  }
+
+  .social-link--primary:hover {
+    border-color: var(--accent-strong);
+    background: var(--accent-strong);
+  }
+}
+
+.social-link:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
+
+.social-link:active {
+  border-color: var(--ink);
+}
+
+.link-title {
+  grid-area: title;
+  align-self: end;
+  font-weight: 650;
+}
+
+.handle {
+  grid-area: handle;
+  align-self: start;
+  color: var(--muted);
+  font-size: 0.875rem;
+  overflow-wrap: anywhere;
+}
+
+.social-link--primary .handle {
+  color: #4a291e;
+}
+
+.icon {
+  position: relative;
+  display: grid;
+  grid-area: icon;
+  width: 2.35rem;
+  aspect-ratio: 1;
+  place-items: center;
+  border-radius: 0.55rem;
+  background: #f0e8dc;
+  color: #51382e;
+}
+
+.social-link--primary .icon {
+  background: var(--cover);
+  color: var(--cover-text);
+}
+
+.icon::before, .icon--youtube::after, .icon--instagram::after {
+  content: "";
+}
+
+.icon--telegram::before {
+  width: 1.13rem;
+  aspect-ratio: 1;
+  background: currentColor;
+  clip-path: polygon(0 41%, 100% 3%, 79% 96%, 49% 73%, 35% 86%, 38% 59%, 79% 26%, 27% 53%);
+}
+
+.icon--youtube::before {
+  width: 1.2rem;
+  height: 0.85rem;
+  border-radius: 0.22rem;
+  background: currentColor;
+}
+
+.icon--youtube::after {
+  position: absolute;
+  width: 0.36rem;
+  height: 0.42rem;
+  margin-left: 0.08rem;
+  background: #f0e8dc;
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+}
+
+.icon--instagram::before {
+  width: 1.1rem;
+  aspect-ratio: 1;
+  border: 1.5px solid currentColor;
+  border-radius: 0.33rem;
+}
+
+.icon--instagram::after {
+  position: absolute;
+  width: 0.49rem;
+  aspect-ratio: 1;
+  border: 1.5px solid currentColor;
+  border-radius: 50%;
+  box-shadow: 0.32rem -0.32rem 0 -0.17rem currentColor;
+}
+
+@media (max-width: 47rem) {
+  .profile {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 32rem;
+  }
+
+  .cover {
+    padding: clamp(1.5rem, 6vw, 2.5rem);
+    border-radius: 1.72rem 1.72rem 0 0;
+  }
+
+  h1 {
+    font-size: clamp(2.3rem, 9.5vw, 4.4rem);
+  }
+
+  .viewfinder {
+    min-height: 0;
+    aspect-ratio: 1.85;
+  }
+
+  .avatar {
+    width: 43%;
+  }
+
+  .details {
+    gap: 1.5rem;
+    padding: clamp(1.25rem, 5.5vw, 2.5rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .social-link {
+    transition: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .icon, .frame {
+    visibility: hidden;
+  }
+}
